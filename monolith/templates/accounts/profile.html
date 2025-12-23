@@ -1,0 +1,77 @@
+<!-- templates/accounts/profile.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль: {{ user.username }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .profile-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+            margin-bottom: 15px;
+        }
+        .bio {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+        .actions a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: #007bff;
+        }
+        .actions a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <h1>Профиль пользователя: {{ user.username }}</h1>
+
+        {% if user.userprofile.avatar %}
+            <img src="{{ user.userprofile.avatar.url }}" alt="Аватар" class="avatar">
+        {% else %}
+            <div style="width:120px; height:120px; background:#eee; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:15px;">
+                Нет аватара
+            </div>
+        {% endif %}
+
+        <p><strong>Email:</strong> {{ user.email|default:"Не указан" }}</p>
+
+        {% if user.userprofile.bio %}
+            <div class="bio">
+                <strong>О себе:</strong><br>
+                {{ user.userprofile.bio|linebreaks }}
+            </div>
+        {% endif %}
+
+        <div class="actions">
+            <a href="{% url 'edit_profile' %}">Редактировать профиль</a>
+            <a href="{% url 'delete_profile' %}" style="color:#dc3545;">Удалить профиль</a>
+            <a href="{% url 'logout' %}">Выйти</a>
+        </div>
+
+        <hr style="margin: 20px 0;">
+        <a href="{% url 'home' %}">← Вернуться к вопросам</a>
+    </div>
+</body>
+</html>

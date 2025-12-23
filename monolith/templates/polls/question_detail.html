@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}{{ question.title }}{% endblock %}
+{% block content %}
+    <h1>{{ question.title }}</h1>
+    <p>{{ question.description_full }}</p>
+
+    {% if question.image %}
+        <div style="margin:15px 0;">
+            <img src="{{ question.image.url }}" 
+                 alt="Изображение к вопросу" 
+                 style="max-width:100%; height:auto; border-radius:4px;">
+        </div>
+    {% endif %}
+
+    <p><small>
+        Автор: {{ question.author.username }} • 
+        {{ question.created_at|timesince }} назад
+    </small></p>
+
+    {% if not question.is_expired and user.is_authenticated and not user_vote %}
+        <div style="margin:20px 0;">
+            <form method="post" action="{% url 'vote' question.pk %}">
+                {% csrf_token %}
+                <button type="submit" name="choice" value="true" 
+                        style="background:#2ecc71; color:white; padding:10px 20px; border:none; border-radius:4px; margin-right:10px;">
+                    За
+                </button>
+                <button type="submit" name="choice" value="false" 
+                        style="background:#e74c3c; color:white; padding:10px 20px; border:none; border-radius:4px;">
+                    Против
+                </button>
+            </form>
+        </div>
+    {% endif %}
+
+    {% if results.total > 0 %}
+        <div style="background:#f8f9fa; padding:15px; border-radius:8px; margin-top:20px;">
+            <h3>Результаты голосования:</h3>
+            <p><strong>За:</strong> {{ results.for }} ({{ results.for_pct }}%)</p>
+            <p><strong>Против:</strong> {{ results.against }} ({{ results.against_pct }}%)</p>
+            <p><em>Всего проголосовало: {{ results.total }}</em></p>
+        </div>
+    {% endif %}
+
+    <a href="{% url 'home' %}" style="display:inline-block; margin-top:20px;">← Назад к вопросам</a>
+{% endblock %}
